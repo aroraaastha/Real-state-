@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Panel — RealHome</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>Real<span>Home</span></h1>
+      </div>
+
+      <nav class="menu">
+        <a href="admin.html" class="menu-item active">Dashboard</a>
+        <a href="add-project.html" class="menu-item">Add Project</a>
+        <a href="add-client.html" class="menu-item">Add Client</a>
+        <a href="contacts.html" class="menu-item">Contact Responses</a>
+        <a href="subscribers.html" class="menu-item">Subscribers</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <small>Logged in as <strong>Admin</strong></small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="search">
+          <input id="searchInput" placeholder="Search projects or clients..." />
+        </div>
+        <div class="top-actions">
+          <button id="clearStorage" title="Clear demo data">Reset Demo</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <h2>Dashboard</h2>
+
+        <div class="cards">
+          <div class="card">
+            <h3 id="stat-projects">0</h3>
+            <p>Projects</p>
+          </div>
+          <div class="card">
+            <h3 id="stat-clients">0</h3>
+            <p>Clients</p>
+          </div>
+          <div class="card">
+            <h3 id="stat-contacts">0</h3>
+            <p>Contact Responses</p>
+          </div>
+          <div class="card">
+            <h3 id="stat-subs">0</h3>
+            <p>Subscribers</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Projects</h3>
+          <div id="projectsList" class="table"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Clients (sample)</h3>
+          <div id="clientsList" class="table"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="admin.js"></script>
+  <script>
+    // quick link highlight (so active persists when page reloaded)
+    (function highlight() {
+      const items = document.querySelectorAll('.menu a');
+      items.forEach(a => {
+        if (a.getAttribute('href') === location.pathname.split('/').pop() || (a.getAttribute('href') === 'admin.html' && !location.pathname.split('/').pop())) {
+          a.classList.add('active');
+        } else {
+          a.classList.remove('active');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Add Project — Admin</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><h1>Real<span>Home</span></h1></div>
+      <nav class="menu">
+        <a href="admin.html" class="menu-item">Dashboard</a>
+        <a href="add-project.html" class="menu-item active">Add Project</a>
+        <a href="add-client.html" class="menu-item">Add Client</a>
+        <a href="contacts.html" class="menu-item">Contact Responses</a>
+        <a href="subscribers.html" class="menu-item">Subscribers</a>
+      </nav>
+      <div class="sidebar-footer"><small>Admin</small></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h2>Add Project</h2>
+      </header>
+
+      <section class="content">
+        <form id="projectForm" class="form-panel">
+          <label>Project Name
+            <input id="projName" required />
+          </label>
+
+          <label>Project Description
+            <textarea id="projDesc" rows="5" required></textarea>
+          </label>
+
+          <label>Project Image URL
+            <input id="projImg" placeholder="https://..." />
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Save Project</button>
+            <a href="admin.html" class="btn-muted">Back to Dashboard</a>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="admin.js"></script>
+  <script>
+    // submit project
+    document.getElementById('projectForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('projName').value.trim();
+      const desc = document.getElementById('projDesc').value.trim();
+      const img = document.getElementById('projImg').value.trim() || 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2';
+
+      if(!name || !desc) return alert('Please provide name and description.');
+      addProject({ id: 'p_' + Date.now(), name, description: desc, img});
+      alert('Project saved (local demo).');
+      location.href = 'admin.html';
+    });
+  </script>
+</body>
+</html>

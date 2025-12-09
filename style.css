@@ -1,0 +1,161 @@
+/* ---------- GLOBAL ---------- */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    background:#f6f7fb;
+    color:#222;
+}
+
+/* ---------- HERO SECTION ---------- */
+.hero{
+    height:100vh;
+    background:linear-gradient(#00000087,#00000087),url('https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6');
+    background-size:cover;
+    background-position:center;
+    color:white;
+    padding:20px 60px;
+}
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:700;
+}
+
+.logo span{
+    color:#ff7c35;
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    font-size:16px;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#ff7c35;
+}
+
+.hero-content{
+    margin-top:80px;
+    display:flex;
+    justify-content:space-between;
+}
+
+/* ---------- CONSULT BOX ---------- */
+.consult-box{
+    width:330px;
+    background:#3b4a82;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 4px 20px #0000005a;
+}
+
+.consult-box h3{
+    text-align:center;
+    margin-bottom:15px;
+    color:white;
+}
+
+.consult-box input{
+    width:100%;
+    padding:12px;
+    margin:7px 0;
+    border-radius:8px;
+    border:none;
+    outline:none;
+}
+
+.primary-btn{
+    width:100%;
+    background:#ff7c35;
+    color:white;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    margin-top:10px;
+    font-size:15px;
+    transition:0.3s;
+}
+
+.primary-btn:hover{
+    background:#e8691e;
+}
+
+/* ---------- WHY US ---------- */
+.why-us{
+    padding:60px 80px;
+    text-align:center;
+}
+
+.why-container{
+    display:flex;
+    justify-content:center;
+    margin-top:30px;
+    gap:30px;
+}
+
+.why-card{
+    width:260px;
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 4px 15px #00000015;
+}
+
+.why-card:hover{
+    transform:translateY(-6px);
+    transition:0.4s;
+}
+
+/* ---------- PROJECTS ---------- */
+.projects{
+    padding:60px 80px;
+}
+
+.project-container{
+    margin-top:40px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.project-card{
+    background:white;
+    border-radius:12px;
+    box-shadow:0 4px 15px #00000010;
+    overflow:hidden;
+}
+
+.project-card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.project-card .content{
+    padding:15px;
+}
+
+.read-btn{
+    background:#ff7c35;
+    color:white;
+}

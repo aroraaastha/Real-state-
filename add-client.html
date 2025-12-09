@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Add Client — Admin</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><h1>Real<span>Home</span></h1></div>
+      <nav class="menu">
+        <a href="admin.html" class="menu-item">Dashboard</a>
+        <a href="add-project.html" class="menu-item">Add Project</a>
+        <a href="add-client.html" class="menu-item active">Add Client</a>
+        <a href="contacts.html" class="menu-item">Contact Responses</a>
+        <a href="subscribers.html" class="menu-item">Subscribers</a>
+      </nav>
+      <div class="sidebar-footer"><small>Admin</small></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><h2>Add Client</h2></header>
+
+      <section class="content">
+        <form id="clientForm" class="form-panel">
+          <label>Client Name
+            <input id="clientName" required />
+          </label>
+
+          <label>Client Designation
+            <input id="clientRole" required />
+          </label>
+
+          <label>Client Description
+            <textarea id="clientDesc" rows="4" required></textarea>
+          </label>
+
+          <label>Client Image URL
+            <input id="clientImg" placeholder="https://..." />
+          </label>
+
+          <div class="form-actions">
+            <button class="btn-primary" type="submit">Save Client</button>
+            <a href="admin.html" class="btn-muted">Back to Dashboard</a>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="admin.js"></script>
+  <script>
+    document.getElementById('clientForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const role = document.getElementById('clientRole').value.trim();
+      const des = document.getElementById('clientDesc').value.trim();
+      const img = document.getElementById('clientImg').value.trim() || 'https://randomuser.me/api/portraits/lego/1.jpg';
+
+      if(!name || !role || !des) return alert('Please fill required fields.');
+      addClient({ id: 'c_' + Date.now(), name, role, description: des, img});
+      alert('Client saved (local demo).');
+      location.href = 'admin.html';
+    });
+  </script>
+</body>
+</html>
